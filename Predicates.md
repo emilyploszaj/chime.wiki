@@ -96,7 +96,7 @@ A regular expression to be matched against a string.
 
 Example:
 * `"name": "[0-9]+"`: matches a name that only contains numbers
-* `"name": "Hi+": matches `Hi` with any number of trailing `i`s like `Hiiii` or `Hiiiiiiiiii`
+* `"name": "Hi+"`: matches `Hi` with any number of trailing `i`s like `Hiiii` or `Hiiiiiiiiii`
 
 #### `Nbt`
 A json object representing fields to match, all numerical fields are parsed as ranges. A null value specifies that a field should not exist.
