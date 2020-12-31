@@ -52,6 +52,10 @@ The override in this model will only be used if the entity holding the item has 
 | `entity/x` | `Range`| The x position of the holding entity |
 | `entity/y` | `Range`| The y position of the holding entity |
 | `entity/z` | `Range`| The z position of the holding entity |
+| `entity/light` | `Range`| The light level at the position of the holding entity's eyes |
+| `entity/block_light` | `Range`| The block light level at the position of the holding entity's eyes |
+| `entity/sky_light` | `Range`| The sky light level at the position of the holding entity's eyes |
+| `entity/can_see_sky` | `boolean`| Whether or not the holding entity has a direct line of sight vertically to the sky not obstructed by solid blocks (anywhere where you can see rain) |
 | `entity/hand` | `enum`| The hand the item is in, one of `main`, `off`, `either`, `neither` or `none` (`neither` and `none` are equivalent) |
 | `entity/target` | `enum`| The target of the current entity, one of `block`, `entity`, or `miss` |
 | `entity/target_block/id` | `Identifier`| The id or a tag for the block the holding entity is looking at |
