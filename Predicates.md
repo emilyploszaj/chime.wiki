@@ -31,8 +31,9 @@ The override in this model will only be used if the entity holding the item has 
 | Name | Type | Description |
 | --- | --- | --- |
 | `count` | `Range` | The count of the item stack |
+| `damage` | `Range` | The amount of damage on the item stack |
 | `nbt` | `Nbt` | Nbt of the item stack |
-| `name` | `Regex` | A regex to match the item's name against (must be a full match) |
+| `name` | `String` | A string (or regex) to match the item's name against (must be a full match) |
 | `hash` | `Object` | A JSON object with 3 values: `modulo` (an `int`), `value` (a `Range`), and `tag` (a subtag). These objects are used to create a hash of the provided subtag (or entire item stack tag if none is provided), modulo it by the provided value, and compare it against the provided range. This is useful for arbitrary but consistent randomized item models |
 | `dimension/id` | `Identifier` | The id of the dimension the item is in |
 | `dimension/has_sky_light` | `boolean`| Whether or not the dimension the item is in has sky light |
@@ -59,6 +60,7 @@ The override in this model will only be used if the entity holding the item has 
 | `entity/sky_light` | `Range`| The sky light level at the position of the holding entity's eyes |
 | `entity/can_see_sky` | `boolean`| Whether or not the holding entity has a direct line of sight vertically to the sky not obstructed by solid blocks (anywhere where you can see rain) |
 | `entity/hand` | `enum`| The hand the item is in, one of `main`, `off`, `either`, `neither` or `none` (`neither` and `none` are equivalent) |
+| `entity/slot` | `enum` | The slot the item is in, one of `head`, `chest`, `legs`, or `feet` |
 | `entity/target` | `enum`| The target of the current entity, one of `block`, `entity`, or `miss` |
 | `entity/target_block/id` | `Identifier`| The id or a tag for the block the holding entity is looking at |
 | `entity/target_block/can_mine` | `boolean`| Whether or not the held item is effective on the block the holding entity is looking at |
@@ -97,15 +99,15 @@ Example:
 * `"hand": "either"`
 * `"precipitation": "snow"`
 
-#### `Regex`
-A regular expression to be matched against a string.
+#### `String`
+A string or regex to match against fully, strings are treated as regex if they follow the format `/some/` (being surrounded by `/`), the `/` characters would be ignored.
 
 Example:
-* `"name": "[0-9]+"`: matches a name that only contains numbers
-* `"name": "Hi+"`: matches `Hi` with any number of trailing `i`s like `Hiiii` or `Hiiiiiiiiii`
+* `"name": "/[0-9]+/"`: matches a name that only contains numbers
+* `"name": "Hi"`: matches `Hi` exactly
 
 #### `Nbt`
-A json object representing fields to match, all numerical fields are parsed as ranges. A null value specifies that a field should not exist.
+A json object representing fields to match, all numerical fields are parsed as ranges and all strings can be parsed as regex if in the format `/some/` (see above). A null value specifies that a field should not exist.
 
 Example:
 
