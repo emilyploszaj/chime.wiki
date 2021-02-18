@@ -115,3 +115,33 @@ This example makes wheat show hearts when the player holding the wheat is lookin
   ]
 }
 ```
+
+### Armor Override
+This example makes leather armor appear as gold armor if named `Gold`, placed at `assets/minecraft/overrides/armor/leather_layer_1_overlay` (a more competent example would make the overlay blank and replace the base layer instead).
+```json
+{
+  "overrides": [
+    {
+      "predicate": {
+        "name": "Gold"
+      },
+      "texture": "textures/models/armor/gold_layer_1"
+    }
+  ]
+}
+```
+
+### Optional/Layerable Override
+This example makes a diamond sword appear like a wooden sword if named `Wood`, without replacing the base model, placed at `assets/minecraft/overrides/item/diamond_sword.json`
+```json
+{
+  "overrides": [
+    {
+      "predicate": {
+        "name": "Wood"
+      },
+      "model": "item/wooden_sword"
+    }
+  ]
+}
+```
