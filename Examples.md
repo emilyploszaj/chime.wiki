@@ -117,7 +117,7 @@ This example makes wheat show hearts when the player holding the wheat is lookin
 ```
 
 ### Armor Override
-This example makes leather armor appear as gold armor if named `Gold`, placed at `assets/minecraft/overrides/armor/leather_layer_1_overlay` (a more competent example would make the overlay blank and replace the base layer instead).
+This example makes leather armor appear as gold armor if named `Gold`, placed at `assets/minecraft/overrides/armor/leather_layer_1_overlay.json` (a more competent example would make the overlay blank and replace the base layer instead).
 ```json
 {
   "overrides": [
