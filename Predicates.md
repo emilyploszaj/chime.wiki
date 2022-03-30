@@ -31,7 +31,7 @@ The override in this model will only be used if the entity holding the item has 
 | Name | Type | Description |
 | --- | --- | --- |
 | `count` | `Range` | The count of the item stack |
-| `damage` | `Range` | The amount of damage on the item stack |
+| `durability` | `Range` | The amount of damage on the item stack |
 | `nbt` | `Nbt` | Nbt of the item stack |
 | `name` | `String` | A string (or regex) to match the item's name against (must be a full match) |
 | `hash` | `Object` | A JSON object with 3 values: `modulo` (an `int`), `value` (a `Range`), and `tag` (a subtag). These objects are used to create a hash of the provided subtag (or entire item stack tag if none is provided), modulo it by the provided value, and compare it against the provided range. This is useful for arbitrary but consistent randomized item models |
